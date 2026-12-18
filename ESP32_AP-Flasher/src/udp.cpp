@@ -168,7 +168,8 @@ void UDPcomm::getAPList() {
     APitem.udpVersion = UDP_PROTO_VERSION;
     wsSendAPitem(&APitem);
 
-    if (config.alias == 0) {
+    // channel 0 is auto (was config.alias by mistake, an array that is never 0: auto never picked one)
+    if (config.channel == 0) {
         xTaskCreate(autoselect, "autoselect", 5000, NULL, 2, NULL);
     }
 

@@ -508,6 +508,9 @@ bool bringAPOnline(uint8_t newState) {
         if (!APrdy) return false;
 
         setAPstate(false, AP_STATE_COMING_ONLINE);
+        // The configured channel, also when setAPchannel() has not run yet: it runs when the network
+        // comes up, which may be after the radio (WiFi timeout). 0 is auto: autoselect() sets it.
+        if (config.channel) curChannel.channel = config.channel;
         // Info first: sendChannelPower() needs the radio's type and version for the payload size,
         // and CAP> tells whether it speaks protocol v2. The radio sends its tokens after its ACK>, so
         // give the parser a moment.

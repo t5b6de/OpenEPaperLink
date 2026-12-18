@@ -144,8 +144,10 @@ void setup() {
     */
 
     enableNtpFromDhcp();
-    wm.initEth();
+    // Config first: with a cable, initEth() already brings up UDP, which calls setAPchannel(). Before
+    // the config was loaded, that saw channel 0 ("auto") and the radio got the default channel 11.
     initAPconfig();
+    wm.initEth();
     wm.checkResetSequence();
 #ifdef HAS_BLE_WRITER
     odKeysInit();
